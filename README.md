@@ -11,9 +11,12 @@ python3 -m service actions
 python3 -m service --db state/demo.sqlite3 demo
 python3 -m service --db state/demo.sqlite3 audit
 python3 -m service --db state/demo.sqlite3 serve
+python3 -m service --db state/mix-board.sqlite3 demo --scenario fixtures/mix-board-demo.json
 ```
 
 使用 Python 3.11.2。CLI、HTTP 服务和测试仅依赖标准库。已有 pytest 的环境可直接执行 `pytest -q`。
+
+混音席贴条板（覆盖优先、换段最少的拼法、贴入/撤贴确认幂等、重录待撤与入账先后串行）见 [业务说明](DOMAIN.md) 末节，演示场景 `fixtures/mix-board-demo.json` 覆盖确认重试、重叠拒绝、重录失效、撤贴重试与冻结拒绝。
 
 ## 容器
 

@@ -1,0 +1,309 @@
+[
+  {
+    "action": "grant-desk",
+    "data": {
+      "desk": "operator",
+      "revision": 1,
+      "allow": ["field"]
+    },
+    "expect": {
+      "desk": "operator",
+      "revision": 1
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "lead-take",
+      "version": 1,
+      "caption": "Lead dialogue-adjacent effects pass",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": 240,
+        "out": 264,
+        "track": "effects",
+        "take": "approved",
+        "artist": "Noémie Park",
+        "asset": "tram-brake-lead"
+      }
+    },
+    "expect": {
+      "version": 1,
+      "enabled": true,
+      "source": "lead-take"
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "tail-take",
+      "version": 1,
+      "caption": "Tail tram rumble pass",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": 264,
+        "out": 288,
+        "track": "effects",
+        "take": "approved",
+        "artist": "Noémie Park",
+        "asset": "tram-rumble-tail"
+      }
+    },
+    "expect": {
+      "version": 1,
+      "enabled": true,
+      "source": "tail-take"
+    }
+  },
+  {
+    "action": "plan-mix-pastes",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "board": "mix-demo",
+      "query": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": "00:00:10:00",
+        "out": "00:00:12:00",
+        "track": "effects"
+      }
+    },
+    "expect": {
+      "status": "complete",
+      "segment_ticks": 2400,
+      "covered_ticks": 2400,
+      "segment_count": 2,
+      "switches": 1,
+      "complete": true
+    }
+  },
+  {
+    "action": "confirm-paste",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "board": "mix-demo",
+      "paste": "paste-lead",
+      "source": "lead-take",
+      "version": 1,
+      "start_tick": 12000,
+      "end_tick": 13200
+    },
+    "expect": {
+      "inserted": true,
+      "state": "confirmed",
+      "recording_version": 1
+    }
+  },
+  {
+    "action": "confirm-paste",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "board": "mix-demo",
+      "paste": "paste-lead",
+      "source": "lead-take",
+      "version": 1,
+      "start_tick": 12000,
+      "end_tick": 13200
+    },
+    "expect": {
+      "inserted": false,
+      "state": "confirmed"
+    }
+  },
+  {
+    "action": "confirm-paste",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "board": "mix-demo",
+      "paste": "paste-overlap",
+      "source": "lead-take",
+      "version": 1,
+      "start_tick": 12200,
+      "end_tick": 13000
+    },
+    "error": 409
+  },
+  {
+    "action": "read-mix-board",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "board": "mix-demo"
+    },
+    "expect": {
+      "occupied_ticks": 1200,
+      "counts": {
+        "confirmed": 1,
+        "removal_pending": 0,
+        "removed": 0
+      }
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "lead-take",
+      "version": 2,
+      "caption": "Re-recorded lead pass after mic swap",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": 240,
+        "out": 264,
+        "track": "effects",
+        "take": "approved",
+        "artist": "Noémie Park",
+        "asset": "tram-brake-lead-v2"
+      }
+    },
+    "expect": {
+      "version": 2,
+      "source": "lead-take",
+      "enabled": true
+    }
+  },
+  {
+    "action": "read-mix-board",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "board": "mix-demo"
+    },
+    "expect": {
+      "counts": {
+        "confirmed": 0,
+        "removal_pending": 1,
+        "removed": 0
+      }
+    }
+  },
+  {
+    "action": "reconcile-mix-board",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "board": "mix-demo"
+    },
+    "expect": {
+      "pending_count": 1,
+      "active_count": 1
+    }
+  },
+  {
+    "action": "plan-mix-board",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "board": "mix-demo",
+      "query": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": "00:00:10:00",
+        "out": "00:00:12:00",
+        "track": "effects"
+      }
+    },
+    "expect": {
+      "segment_count": 1,
+      "switches": 0
+    }
+  },
+  {
+    "action": "confirm-unpaste",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "board": "mix-demo",
+      "paste": "paste-lead"
+    },
+    "expect": {
+      "released": true,
+      "state": "removed"
+    }
+  },
+  {
+    "action": "confirm-unpaste",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "board": "mix-demo",
+      "paste": "paste-lead"
+    },
+    "expect": {
+      "released": false,
+      "state": "removed"
+    }
+  },
+  {
+    "action": "paste-board",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "board": "mix-demo"
+    },
+    "expect": {
+      "counts": {
+        "confirmed": 0,
+        "removal_pending": 0,
+        "removed": 1
+      }
+    }
+  },
+  {
+    "action": "plan-mix-pastes",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "board": "mix-demo",
+      "query": {
+        "scene": "plaza-4",
+        "fps": 24,
+        "in": "00:00:10:00",
+        "out": "00:00:12:00",
+        "track": "effects"
+      }
+    },
+    "expect": {
+      "status": "complete",
+      "segment_count": 2,
+      "switches": 1
+    }
+  },
+  {
+    "action": "block-desk",
+    "data": {
+      "desk": "operator",
+      "revision": 1,
+      "at": 600000,
+      "reason": "shift ended"
+    },
+    "expect": {
+      "blocked": true,
+      "revision": 1
+    }
+  },
+  {
+    "action": "read-mix-board",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "board": "mix-demo"
+    },
+    "error": 403
+  }
+]

@@ -22,3 +22,85 @@ Content-Type: application/json
     "commercial"
   ]
 }
+
+###
+
+POST {{base}}/v1/actions/publish-source
+Content-Type: application/json
+
+{
+  "source": "lead-take",
+  "version": 1,
+  "caption": "Lead effects pass",
+  "effective": 0,
+  "expires": 750000,
+  "audience": "field",
+  "details": {
+    "scene": "plaza-4",
+    "fps": 24,
+    "in": 240,
+    "out": 264,
+    "track": "effects",
+    "take": "approved",
+    "artist": "Noémie Park",
+    "asset": "tram-brake-lead"
+  }
+}
+
+###
+
+POST {{base}}/v1/actions/plan-mix-pastes
+Content-Type: application/json
+
+{
+  "desk": "operator",
+  "at": 600000,
+  "board": "mix-demo",
+  "query": {
+    "scene": "plaza-4",
+    "fps": 24,
+    "in": "00:00:10:00",
+    "out": "00:00:12:00",
+    "track": "effects"
+  }
+}
+
+###
+
+POST {{base}}/v1/actions/confirm-paste
+Content-Type: application/json
+Idempotency-Key: paste-lead-001
+
+{
+  "desk": "operator",
+  "at": 600000,
+  "board": "mix-demo",
+  "paste": "paste-lead",
+  "source": "lead-take",
+  "version": 1,
+  "start_tick": 12000,
+  "end_tick": 13200
+}
+
+###
+
+POST {{base}}/v1/actions/read-mix-board
+Content-Type: application/json
+
+{
+  "desk": "operator",
+  "at": 600000,
+  "board": "mix-demo"
+}
+
+###
+
+POST {{base}}/v1/actions/confirm-unpaste
+Content-Type: application/json
+
+{
+  "desk": "operator",
+  "at": 600000,
+  "board": "mix-demo",
+  "paste": "paste-lead"
+}
